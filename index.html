@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.8/lib/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.8/lib/addons/p5.sound.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="utf-8" />
+
+  </head>
+  <body>
+    <main>
+    </main>
+    <script src="sketch.js"></script>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exemplo com tons de azul clarinho</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e6f0fa; /* azul clarinho */
+      margin: 0;
+      padding: 0;
+      color: #223355;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #f8fbff; /* azul quase branco */
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(100, 149, 237, 0.3); /* sombra azul clara */
+    }
+
+    h1, h2 {
+      color: #336699; /* azul médio */
+      text-align: center;
+    }
+
+    p {
+      font-size: 18px;
+      text-align: center;
+    }
+
+    button {
+      background-color: #99bbff; /* azul claro */
+      color: #223355;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 22px;
+      margin: 10px 10px 10px 0;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 3px 6px rgba(102, 153, 255, 0.6);
+    }
+
+    button:hover {
+      background-color: #6699ff; /* azul mais forte */
+      box-shadow: 0 5px 10px rgba(51, 102, 255, 0.8);
+    }
+
+    #texto, #letra {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      user-select: none;
+      color: #336699;
+    }
+
+    #letra {
+      display: none;
+    }
+
+    pre {
+      background-color: #d9e4ff; /* azul bem claro */
+      color: #003366; /* azul escuro */
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 30px;
+      white-space: pre-wrap;
+      font-size: 14px;
+      max-height: 250px;
+      overflow-y: auto;
+      box-shadow: inset 0 0 8px #99bbff;
+    }
+
+    .code-container {
+      margin-top: 30px;
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Exemplo com <code>addEventListener</code> e tons de azul clarinho</h1>
+    <p>Interações suaves com <code>addEventListener</code> e visual dos códigos usados.</p>
+
+    <h2>Botões de ação:</h2>
+    <div style="text-align:center;">
+      <button id="btnCor">Mudar cor do texto</button>
+      <button id="btnEsconder">Esconder texto</button>
+      <button id="btnMostrar">Mostrar letra</button>
+    </div>
+
+    <p id="texto">Este é o texto que pode mudar de cor ou desaparecer.</p>
+    <p id="letra">A</p>
+
+    <div class="code-container">
+      <h2>Código da ação:</h2>
+      <pre id="codigo"></pre>
+    </div>
+  </div>
+
+  <script>
+    // Elementos
+    const btnCor = document.getElementById('btnCor');
+    const btnEsconder = document.getElementById('btnEsconder');
+    const btnMostrar = document.getElementById('btnMostrar');
+
+    const texto = document.getElementById('texto');
+    const letra = document.getElementById('letra');
+    const codigo = document.getElementById('codigo');
+
+    // Códigos para mostrar
+    const codigoCor = `btnCor.addEventListener("click", function() {
+  const cores = ["#cce5ff", "#99ccff", "#66b2ff", "#3399ff", "#007fff", "#005fcc"];
+  let atual = cores.indexOf(texto.style.color);
+  texto.style.color = cores[(atual + 1) % cores.length];
+});`;
+
+    const codigoEsconder = `btnEsconder.addEventListener("click", function() {
+  if (texto.style.display === "none") {
+    texto.style.display = "block";
+    btnEsconder.textContent = "Esconder texto";
+  } else {
+    texto.style.display = "none";
+    btnEsconder.textContent = "Mostrar texto";
+  }
+});`;
+
+    const codigoMostrar = `btnMostrar.addEventListener("click", function() {
+  const letras = ["A", "B", "C", "D", "E", "F"];
+  let atual = letras.indexOf(letra.textContent);
+  letra.textContent = letras[(atual + 1) % letras.length];
+  letra.style.display = "inline";
+});`;
+
+    // Muda a cor do texto em sequência por tons de azul clarinho
+    btnCor.addEventListener('click', () => {
+      const cores = ["#cce5ff", "#99ccff", "#66b2ff", "#3399ff", "#007fff", "#005fcc"];
+      let atual = cores.indexOf(texto.style.color);
+      texto.style.color = cores[(atual + 1) % cores.length];
+      codigo.textContent = codigoCor;
+    });
+
+    // Esconde/mostra o texto e troca texto do botão
+    btnEsconder.addEventListener('click', () => {
+      if (texto.style.display === "none") {
+        texto.style.display = "block";
+        btnEsconder.textContent = "Esconder texto";
+      } else {
+        texto.style.display = "none";
+        btnEsconder.textContent = "Mostrar texto";
+      }
+      codigo.textContent = codigoEsconder;
+    });
+
+    // Mostra uma letra diferente a cada clique
+    btnMostrar.addEventListener('click', () => {
+      const letras = ["A", "B", "C", "D", "E", "F"];
+      let atual = letras.indexOf(letra.textContent);
+      letra.textContent = letras[(atual + 1) % letras.length];
+      letra.style.display = "inline";
+      codigo.textContent = codigoMostrar;
+    });
+  </script>
+</body>
+</html>
